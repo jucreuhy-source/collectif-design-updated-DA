@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collectif Design — Menuiserie & Cuisines Sur Mesure | Liège</title>
+    <meta name="description" content="Collectif Design — Menuiserie haut de gamme, cuisines sur mesure et aménagements intérieurs. Crisnée, région de Liège, Belgique.">
+
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@200;300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@100;200;300;400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --anthracite: #1F2328;
+            --anthracite-deep: #111317;
+            --off-white: #F5F2EB;
+            --off-white-cool: #EEECEA;
+            --greige: #8A7F73;
+            --greige-light: #B5ADA3;
+            --petrol: #234A57;
+            --copper: #B87A4B;
+
+            --font-heading: 'Syne', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-accent: 'Space Grotesk', sans-serif;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--anthracite);
+            color: var(--off-white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        a { color: inherit; text-decoration: none; }
+
+        /* ── LOADER ── */
+        .loader {
+            position: fixed; inset: 0;
+            background: var(--anthracite-deep);
+            z-index: 9999;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s;
+        }
+        .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .loader-wordmark {
+            display: flex; flex-direction: column; align-items: center;
+            opacity: 0; transform: translateY(15px) scale(0.98);
+            animation: loaderIn 0.7s var(--ease-out-expo) 0.3s forwards;
+        }
+        .loader-wordmark span:first-child {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900; font-size: 2rem;
+            letter-spacing: 0.06em; text-transform: uppercase;
+        }
+        .loader-wordmark span:last-child {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 200; font-size: 1.35rem;
+            letter-spacing: 0.3em; text-transform: uppercase;
+            margin-top: 0; display: flex; align-items: center; gap: 5px;
+        }
+        .loader-wordmark .sq {
+            width: 14px; height: 14px; background: var(--copper);
+            display: inline-block;
+        }
+        .loader-progress {
+            width: 48px; height: 2px; background: rgba(255,255,255,0.1);
+            margin-top: 32px; border-radius: 2px; overflow: hidden;
+        }
+        .loader-progress::after {
+            content: ''; display: block; height: 100%; width: 0;
+            background: var(--copper);
+            animation: loaderBar 1.8s var(--ease-out-expo) 0.5s forwards;
+        }
+        @keyframes loaderIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes loaderBar { to { width: 100%; } }
+
+        /* ── CURSOR ── */
+        .cursor-dot {
+            position: fixed; width: 6px; height: 6px;
+            background: var(--copper); border-radius: 50%;
+            pointer-events: none; z-index: 10000;
+            transition: transform 0.12s var(--ease-out-expo);
+            mix-blend-mode: difference;
+        }
+        .cursor-ring {
+            position: fixed; width: 36px; height: 36px;
+            border: 1px solid rgba(184,122,75,0.35);
+            border-radius: 50%; pointer-events: none; z-index: 10000;
+            transition: transform 0.35s var(--ease-out-expo), border-color 0.3s;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 28px 48px;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.5s var(--ease-out-expo);
+        }
+        nav.scrolled {
+            padding: 16px 48px;
+            background: rgba(17,19,23,0.88);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .nav-logo { display: flex; flex-direction: column; }
+        .nav-logo-main {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900; font-size: 1.05rem;
+            letter-spacing: 0.06em; text-transform: uppercase; line-height: 0.95;
+        }
+        .nav-logo-sub {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 200; font-size: 0.78rem;
+            letter-spacing: 0.28em; text-transform: uppercase;
+            line-height: 1; margin-top: 1px;
+            display: flex; align-items: center;
+        }
+        .nav-sq {
+            width: 10px; height: 10px; background: var(--copper);
+            margin-right: 4px; display: inline-block; flex-shrink: 0;
+        }
+
+        .nav-links { display: flex; gap: 36px; align-items: center; }
+        .nav-links a {
+            font-family: var(--font-accent);
+            font-size: 0.68rem; letter-spacing: 0.15em;
+            text-transform: uppercase; font-weight: 400;
+            position: relative; padding-bottom: 3px;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 0; height: 1.5px; background: var(--copper);
+            transition: width 0.4s var(--ease-out-expo);
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: 10px 28px !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            border-radius: 0 !important;
+            transition: all 0.4s var(--ease-out-expo) !important;
+        }
+        .nav-cta:hover {
+            background: var(--off-white) !important;
+            color: var(--anthracite) !important;
+            border-color: var(--off-white) !important;
+        }
+
+        .nav-hamburger {
+            display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001;
+        }
+        .nav-hamburger span { width: 26px; height: 1.5px; background: var(--off-white); transition: all 0.4s var(--ease-out-expo); }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative; height: 100vh; min-height: 700px;
+            display: flex; align-items: flex-end; overflow: hidden;
+        }
+        .hero-media { position: absolute; inset: 0; }
+        .hero-media img {
+            transform: scale(1.08);
+            transition: transform 10s cubic-bezier(0.1, 0.1, 0.25, 1);
+        }
+        .hero-media.loaded img { transform: scale(1); }
+
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg,
+                rgba(17,19,23,0.15) 0%,
+                rgba(17,19,23,0.05) 35%,
+                rgba(17,19,23,0.55) 65%,
+                rgba(17,19,23,0.95) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            padding: 0 48px 72px; width: 100%;
+        }
+        .hero-eyebrow {
+            font-family: var(--font-accent); font-size: 0.62rem;
+            letter-spacing: 0.5em; text-transform: uppercase;
+            color: var(--copper); font-weight: 400; margin-bottom: 20px;
+            opacity: 0; transform: translateY(25px);
+        }
+        .hero-title { line-height: 0.92; }
+        .hero-title-bold {
+            display: block; font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900; font-size: clamp(4.5rem, 12vw, 10.5rem);
+            letter-spacing: 0.02em; text-transform: uppercase;
+            opacity: 0; transform: translateY(50px);
+        }
+        .hero-title-thin {
+            display: flex; align-items: center;
+            font-family: 'Barlow', sans-serif;
+            font-weight: 200; font-size: clamp(3.5rem, 9.5vw, 8rem);
+            letter-spacing: 0.18em; text-transform: uppercase;
+            opacity: 0; transform: translateY(50px);
+            margin-top: -0.05em;
+        }
+        .hero-sq {
+            display: inline-block;
+            width: clamp(18px, 3vw, 38px); height: clamp(18px, 3vw, 38px);
+            background: var(--copper); margin-right: clamp(6px, 0.8vw, 10px);
+            flex-shrink: 0;
+        }
+        .hero-tagline {
+            font-family: var(--font-accent);
+            font-size: 0.72rem; letter-spacing: 0.3em;
+            text-transform: uppercase; color: var(--greige-light);
+            font-weight: 300; margin-top: 28px;
+            opacity: 0; transform: translateY(25px);
+        }
+
+        .hero-scroll {
+            position: absolute; bottom: 28px; right: 48px; z-index: 2;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .hero-scroll span {
+            font-family: var(--font-accent);
+            font-size: 0.5rem; letter-spacing: 0.25em;
+            text-transform: uppercase; color: var(--greige);
+            writing-mode: vertical-rl;
+        }
+        .hero-scroll-line {
+            width: 1px; height: 50px;
+            background: linear-gradient(to bottom, var(--greige), transparent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+        }
+
+        /* ── MARQUEE ── */
+        .marquee {
+            padding: 28px 0; overflow: hidden;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .marquee-track {
+            display: flex; animation: marquee 35s linear infinite; width: max-content;
+        }
+        .marquee-item {
+            font-family: var(--font-accent);
+            font-size: 0.6rem; letter-spacing: 0.35em;
+            text-transform: uppercase; color: var(--greige);
+            font-weight: 400; white-space: nowrap;
+            padding: 0 28px; display: flex; align-items: center; gap: 28px;
+        }
+        .marquee-dot { width: 3px; height: 3px; background: var(--copper); border-radius: 50%; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* ── SECTION UTILS ── */
+        .section-pad { padding: clamp(80px, 12vh, 160px) 48px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+
+        .section-tag {
+            font-family: var(--font-accent);
+            font-size: 0.58rem; letter-spacing: 0.45em;
+            text-transform: uppercase; color: var(--copper);
+            font-weight: 500; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .section-tag::before {
+            content: ''; width: 24px; height: 1.5px; background: var(--copper);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 700; line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        .section-title .thin {
+            font-family: var(--font-accent);
+            font-weight: 300; letter-spacing: 0.02em;
+        }
+        .section-title .accent { color: var(--copper); }
+
+        .reveal {
+            opacity: 0; transform: translateY(35px);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        }
+        .reveal.vis { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+        .reveal-d3 { transition-delay: 0.3s; }
+        .reveal-d4 { transition-delay: 0.4s; }
+        .reveal-d5 { transition-delay: 0.5s; }
+
+        /* ── INTRO ── */
+        .intro { background: var(--off-white); color: var(--anthracite); }
+
+        .intro-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center; margin-top: 56px;
+        }
+        .intro-text p {
+            font-size: 1rem; line-height: 1.9;
+            color: #6B6560; font-weight: 300; margin-bottom: 20px;
+        }
+        .intro-text p strong {
+            color: var(--anthracite); font-weight: 500;
+        }
+
+        .intro-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 24px; margin-top: 40px; padding-top: 40px;
+            border-top: 1px solid rgba(0,0,0,0.08);
+        }
+        .stat-num {
+            font-family: var(--font-heading);
+            font-size: 2.8rem; font-weight: 800;
+            letter-spacing: -0.04em; color: var(--anthracite); line-height: 1;
+        }
+        .stat-num span { color: var(--copper); }
+        .stat-label {
+            font-family: var(--font-accent);
+            font-size: 0.6rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--greige); margin-top: 6px;
+        }
+
+        .intro-img {
+            position: relative; height: 580px; overflow: hidden;
+        }
+        .intro-img img { transition: transform 0.8s var(--ease-out-expo); }
+        .intro-img:hover img { transform: scale(1.03); }
+        .intro-img::after {
+            content: ''; position: absolute;
+            bottom: -12px; right: -12px;
+            width: 100px; height: 100px;
+            border: 1.5px solid var(--copper); pointer-events: none;
+        }
+
+        /* ── SERVICES ── */
+        .services { background: var(--anthracite-deep); }
+
+        .services-header {
+            display: flex; justify-content: space-between;
+            align-items: flex-end; margin-bottom: 64px;
+        }
+        .services-header p {
+            max-width: 380px; text-align: right;
+            font-size: 0.85rem; line-height: 1.8;
+            color: var(--greige); font-weight: 300;
+        }
+
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+
+        .svc-card {
+            position: relative; height: 520px; overflow: hidden; cursor: pointer;
+        }
+        .svc-card img { transition: transform 1s var(--ease-out-expo); }
+        .svc-card:hover img { transform: scale(1.06); }
+
+        .svc-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top,
+                rgba(17,19,23,0.92) 0%,
+                rgba(17,19,23,0.15) 55%,
+                rgba(17,19,23,0.08) 100%
+            );
+            transition: background 0.5s;
+        }
+        .svc-card:hover .svc-overlay {
+            background: linear-gradient(to top,
+                rgba(17,19,23,0.96) 0%,
+                rgba(17,19,23,0.35) 55%,
+                rgba(17,19,23,0.15) 100%
+            );
+        }
+
+        .svc-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 36px; }
+        .svc-num {
+            font-family: var(--font-accent);
+            font-size: 0.52rem; letter-spacing: 0.25em;
+            color: var(--copper); margin-bottom: 10px;
+        }
+        .svc-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem; font-weight: 700;
+            letter-spacing: 0.02em; text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .svc-desc {
+            font-size: 0.78rem; line-height: 1.75;
+            color: var(--greige-light); font-weight: 300;
+            max-height: 0; overflow: hidden; opacity: 0;
+            transition: all 0.5s var(--ease-out-expo);
+        }
+        .svc-card:hover .svc-desc { max-height: 80px; opacity: 1; }
+
+        .svc-arrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: var(--font-accent);
+            font-size: 0.58rem; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--copper);
+            margin-top: 16px; font-weight: 500;
+        }
+        .svc-arrow svg { width: 18px; height: 18px; transition: transform 0.4s var(--ease-out-expo); }
+        .svc-card:hover .svc-arrow svg { transform: translateX(5px); }
+
+        /* ── SHOWCASE ── */
+        .showcase {
+            background: var(--off-white); color: var(--anthracite);
+            padding: clamp(80px, 12vh, 140px) 0; overflow: hidden;
+        }
+        .showcase .section-tag,
+        .showcase .section-title { padding-left: 48px; }
+        .showcase .section-title { margin-bottom: 56px; }
+
+        .showcase-track {
+            display: flex; gap: 20px; padding: 0 48px;
+            animation: showcaseScroll 45s linear infinite; width: max-content;
+        }
+        .showcase-item {
+            position: relative; width: 400px; height: 500px;
+            flex-shrink: 0; overflow: hidden;
+        }
+        .showcase-item img { transition: transform 0.7s var(--ease-out-expo); }
+        .showcase-item:hover img { transform: scale(1.04); }
+        .showcase-item-label {
+            position: absolute; bottom: 20px; left: 20px;
+            font-family: var(--font-accent);
+            font-size: 0.55rem; letter-spacing: 0.25em;
+            text-transform: uppercase; color: white; font-weight: 500;
+            background: rgba(17,19,23,0.65);
+            backdrop-filter: blur(12px); padding: 7px 14px;
+        }
+        @keyframes showcaseScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* ── ATELIER ── */
+        .atelier { background: var(--anthracite); }
+        .atelier-grid {
+            display: grid; grid-template-columns: 1.2fr 1fr;
+            gap: 72px; align-items: center; margin-top: 56px;
+        }
+        .atelier-img { position: relative; height: 580px; overflow: hidden; }
+        .atelier-img::before {
+            content: ''; position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 1px solid rgba(184,122,75,0.15); z-index: 1; pointer-events: none;
+        }
+
+        .atelier-steps { display: flex; flex-direction: column; gap: 40px; }
+        .atelier-step { display: flex; gap: 20px; }
+        .step-num {
+            font-family: var(--font-heading);
+            font-size: 1.6rem; font-weight: 800;
+            color: var(--copper); line-height: 1; min-width: 36px;
+        }
+        .step-title {
+            font-family: var(--font-heading);
+            font-size: 0.82rem; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .step-text {
+            font-size: 0.78rem; line-height: 1.8;
+            color: var(--greige-light); font-weight: 300;
+        }
+
+        /* ── BANNER ── */
+        .banner {
+            position: relative; height: 55vh; min-height: 380px; overflow: hidden;
+        }
+        .banner img { position: absolute; inset: -20%; width: 100%; height: 140%; object-fit: cover; }
+        .banner-overlay {
+            position: absolute; inset: 0;
+            background: rgba(17,19,23,0.5);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .banner-text { text-align: center; max-width: 680px; padding: 0 48px; }
+        .banner-quote {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 600; line-height: 1.25;
+            letter-spacing: -0.01em; margin-bottom: 20px;
+        }
+        .banner-author {
+            font-family: var(--font-accent);
+            font-size: 0.6rem; letter-spacing: 0.4em;
+            text-transform: uppercase; color: var(--copper); font-weight: 500;
+        }
+
+        /* ── SECTORS ── */
+        .sectors { background: var(--off-white); color: var(--anthracite); }
+        .sectors-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 40px; margin-top: 56px;
+        }
+        .sector-card { cursor: pointer; }
+        .sector-card-img { height: 360px; overflow: hidden; }
+        .sector-card-img img { transition: transform 0.8s var(--ease-out-expo); }
+        .sector-card:hover .sector-card-img img { transform: scale(1.05); }
+
+        .sector-card-body { padding: 28px 0; }
+        .sector-card-tag {
+            font-family: var(--font-accent);
+            font-size: 0.52rem; letter-spacing: 0.4em;
+            text-transform: uppercase; color: var(--copper); font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .sector-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem; font-weight: 700;
+        }
+        .sector-card-line {
+            width: 32px; height: 2px; background: var(--copper);
+            margin-top: 14px; transition: width 0.5s var(--ease-out-expo);
+        }
+        .sector-card:hover .sector-card-line { width: 72px; }
+
+        /* ── BLOG ── */
+        .blog { background: var(--anthracite); }
+        .blog-header {
+            display: flex; justify-content: space-between;
+            align-items: flex-end; margin-bottom: 56px;
+        }
+        .blog-header p {
+            max-width: 400px; text-align: right;
+            font-size: 0.85rem; line-height: 1.8;
+            color: var(--greige); font-weight: 300;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .blog-grid .blog-card:nth-child(4),
+        .blog-grid .blog-card:nth-child(5) {
+            /* last two cards span half width each on a second row */
+        }
+
+        .blog-card {
+            position: relative; cursor: pointer;
+            background: var(--anthracite-deep);
+            border: 1px solid rgba(255,255,255,0.04);
+            overflow: hidden;
+            transition: border-color 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+        }
+        .blog-card:hover {
+            border-color: rgba(184,122,75,0.25);
+            transform: translateY(-4px);
+        }
+
+        .blog-card-img {
+            height: 220px; overflow: hidden;
+            position: relative;
+        }
+        .blog-card-img img { transition: transform 0.8s var(--ease-out-expo); }
+        .blog-card:hover .blog-card-img img { transform: scale(1.05); }
+        .blog-card-img::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(17,19,23,0.4) 0%, transparent 50%);
+        }
+
+        .blog-card-badge {
+            position: absolute; top: 16px; left: 16px; z-index: 1;
+            font-family: var(--font-accent);
+            font-size: 0.5rem; letter-spacing: 0.25em;
+            text-transform: uppercase; font-weight: 500;
+            color: var(--off-white);
+            background: rgba(17,19,23,0.6);
+            backdrop-filter: blur(10px);
+            padding: 5px 12px;
+        }
+
+        .blog-card-body { padding: 28px; }
+        .blog-card-meta {
+            font-family: var(--font-accent);
+            font-size: 0.55rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--copper);
+            font-weight: 500; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .blog-card-meta span {
+            color: var(--greige); font-weight: 400;
+        }
+        .blog-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.05rem; font-weight: 700;
+            line-height: 1.3; margin-bottom: 12px;
+            letter-spacing: -0.01em;
+            transition: color 0.3s;
+        }
+        .blog-card:hover .blog-card-title { color: var(--copper); }
+        .blog-card-excerpt {
+            font-size: 0.78rem; line-height: 1.75;
+            color: var(--greige-light); font-weight: 300;
+            margin-bottom: 20px;
+            display: -webkit-box; -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .blog-card-link {
+            font-family: var(--font-accent);
+            font-size: 0.58rem; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--copper);
+            font-weight: 500;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .blog-card-link svg {
+            width: 14px; height: 14px;
+            transition: transform 0.3s var(--ease-out-expo);
+        }
+        .blog-card:hover .blog-card-link svg { transform: translateX(4px); }
+
+        /* 2-column bottom row for cards 4 & 5 */
+        .blog-row-2 {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 28px; margin-top: 28px;
+        }
+        .blog-card-wide {
+            display: grid; grid-template-columns: 1fr 1.2fr;
+            background: var(--anthracite-deep);
+            border: 1px solid rgba(255,255,255,0.04);
+            overflow: hidden; cursor: pointer;
+            transition: border-color 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+        }
+        .blog-card-wide:hover {
+            border-color: rgba(184,122,75,0.25);
+            transform: translateY(-4px);
+        }
+        .blog-card-wide .blog-card-img { height: 100%; min-height: 240px; }
+        .blog-card-wide .blog-card-img img { transition: transform 0.8s var(--ease-out-expo); }
+        .blog-card-wide:hover .blog-card-img img { transform: scale(1.05); }
+        .blog-card-wide .blog-card-body { display: flex; flex-direction: column; justify-content: center; }
+        .blog-card-wide .blog-card-title { font-size: 1.1rem; }
+        .blog-card-wide:hover .blog-card-title { color: var(--copper); }
+        .blog-card-wide:hover .blog-card-link svg { transform: translateX(4px); }
+
+        @media (max-width: 1024px) {
+            .blog-grid { grid-template-columns: 1fr 1fr; }
+            .blog-grid .blog-card:nth-child(3) { grid-column: 1 / -1; }
+        }
+        @media (max-width: 768px) {
+            .blog-grid { grid-template-columns: 1fr; }
+            .blog-grid .blog-card:nth-child(3) { grid-column: auto; }
+            .blog-row-2 { grid-template-columns: 1fr; }
+            .blog-card-wide { grid-template-columns: 1fr; }
+            .blog-card-wide .blog-card-img { min-height: 200px; }
+            .blog-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .blog-header p { text-align: left; }
+        }
+
+        /* ── CTA ── */
+        .cta { background: var(--anthracite-deep); }
+
+        .cta-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: start;
+        }
+
+        /* Left: intro + person */
+        .cta-intro { }
+        .cta-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+            font-weight: 800; line-height: 1.08;
+            letter-spacing: -0.02em; margin-bottom: 20px;
+        }
+        .cta-title .thin {
+            font-family: var(--font-accent); font-weight: 300;
+        }
+        .cta-sub {
+            font-size: 0.88rem; line-height: 1.85;
+            color: var(--greige-light); font-weight: 300;
+            margin-bottom: 40px; max-width: 440px;
+        }
+
+        /* Person card */
+        .cta-person {
+            display: flex; align-items: center; gap: 18px;
+            padding: 24px 28px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 2px;
+        }
+        .cta-avatar {
+            width: 64px; height: 64px; border-radius: 50%;
+            overflow: hidden; flex-shrink: 0;
+            border: 2px solid rgba(184,122,75,0.3);
+        }
+        .cta-avatar img {
+            width: 100%; height: 100%; object-fit: cover;
+            object-position: center 15%;
+        }
+        .cta-person-info h4 {
+            font-family: var(--font-heading);
+            font-size: 0.85rem; font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .cta-person-info span {
+            font-family: var(--font-accent);
+            font-size: 0.58rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--copper);
+            font-weight: 500; display: block; margin-bottom: 8px;
+        }
+        .cta-person-info p {
+            font-size: 0.78rem; line-height: 1.6;
+            color: var(--greige-light); font-weight: 300;
+            font-style: italic;
+        }
+
+        /* Quick contact links */
+        .cta-quick {
+            display: flex; flex-direction: column; gap: 12px;
+            margin-top: 28px;
+        }
+        .cta-quick a {
+            display: flex; align-items: center; gap: 12px;
+            font-family: var(--font-accent);
+            font-size: 0.75rem; color: var(--greige-light);
+            font-weight: 400; transition: color 0.3s;
+        }
+        .cta-quick a:hover { color: var(--off-white); }
+        .cta-quick a svg { width: 18px; height: 18px; color: var(--copper); flex-shrink: 0; }
+
+        /* Right: form */
+        .cta-form {
+            display: flex; flex-direction: column; gap: 16px;
+        }
+        .cta-form-row { display: flex; gap: 16px; }
+        .cta-form-row > * { flex: 1; }
+
+        .cta-form label {
+            font-family: var(--font-accent);
+            font-size: 0.58rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--greige);
+            font-weight: 500; display: block; margin-bottom: 8px;
+        }
+        .cta-form input,
+        .cta-form select,
+        .cta-form textarea {
+            width: 100%; padding: 14px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--off-white);
+            font-family: var(--font-body);
+            font-size: 0.82rem; font-weight: 300;
+            outline: none;
+            transition: border-color 0.3s var(--ease-out-expo);
+            -webkit-appearance: none; border-radius: 0;
+        }
+        .cta-form input:focus,
+        .cta-form select:focus,
+        .cta-form textarea:focus {
+            border-color: var(--copper);
+        }
+        .cta-form input::placeholder,
+        .cta-form textarea::placeholder {
+            color: rgba(255,255,255,0.2); font-weight: 300;
+        }
+        .cta-form select { cursor: pointer; color: rgba(255,255,255,0.5); }
+        .cta-form select option { background: var(--anthracite); color: var(--off-white); }
+        .cta-form textarea { resize: vertical; min-height: 110px; }
+
+        .cta-form-submit {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 16px 40px; margin-top: 4px;
+            background: var(--off-white); color: var(--anthracite);
+            font-family: var(--font-accent);
+            font-size: 0.68rem; letter-spacing: 0.18em;
+            text-transform: uppercase; font-weight: 600;
+            border: none; cursor: pointer; align-self: flex-start;
+            transition: all 0.35s var(--ease-out-expo);
+        }
+        .cta-form-submit:hover {
+            background: var(--copper); color: white;
+            transform: translateY(-2px);
+        }
+        .cta-form-submit svg { width: 14px; height: 14px; }
+
+        @media (max-width: 768px) {
+            .cta-grid { grid-template-columns: 1fr; gap: 48px; }
+            .cta-form-row { flex-direction: column; gap: 16px; }
+            .cta-form-submit { align-self: stretch; justify-content: center; }
+        }
+
+        .btn-p {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 15px 36px;
+            background: var(--off-white); color: var(--anthracite);
+            font-family: var(--font-accent);
+            font-size: 0.68rem; letter-spacing: 0.18em;
+            text-transform: uppercase; font-weight: 600;
+            border: none; cursor: pointer;
+            transition: all 0.35s var(--ease-out-expo);
+        }
+        .btn-p:hover { background: var(--copper); color: white; transform: translateY(-2px); }
+
+        .btn-s {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 15px 36px;
+            background: transparent; color: var(--off-white);
+            font-family: var(--font-accent);
+            font-size: 0.68rem; letter-spacing: 0.18em;
+            text-transform: uppercase; font-weight: 400;
+            border: 1px solid rgba(255,255,255,0.15);
+            cursor: pointer; transition: all 0.35s var(--ease-out-expo);
+        }
+        .btn-s:hover { border-color: var(--off-white); transform: translateY(-2px); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--anthracite); padding: 72px 48px 36px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 56px; max-width: 1400px; margin: 0 auto;
+        }
+        .footer-brand p {
+            font-size: 0.78rem; line-height: 1.85;
+            color: var(--greige); font-weight: 300;
+            max-width: 280px; margin-top: 20px;
+        }
+        .footer-col h4 {
+            font-family: var(--font-accent);
+            font-size: 0.58rem; letter-spacing: 0.35em;
+            text-transform: uppercase; font-weight: 600; margin-bottom: 20px;
+        }
+        .footer-col a, .footer-col p {
+            display: block; font-size: 0.78rem; line-height: 2.1;
+            color: var(--greige); font-weight: 300; transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--off-white); }
+
+        .footer-bottom {
+            max-width: 1400px; margin: 56px auto 0; padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .footer-bottom p {
+            font-family: var(--font-accent);
+            font-size: 0.6rem; color: var(--greige); letter-spacing: 0.08em;
+        }
+        .footer-social { display: flex; gap: 20px; }
+        .footer-social a {
+            font-family: var(--font-accent);
+            font-size: 0.6rem; color: var(--greige);
+            letter-spacing: 0.12em; text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .footer-social a:hover { color: var(--copper); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .svc-card:nth-child(3) { grid-column: 1 / -1; height: 400px; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 18px 24px; }
+            nav.scrolled { padding: 14px 24px; }
+            .nav-links { display: none; }
+            .nav-hamburger { display: flex; }
+            .hero-content { padding: 0 24px 52px; }
+            .section-pad { padding: clamp(56px, 10vh, 100px) 24px; }
+            .intro-grid, .atelier-grid, .sectors-grid { grid-template-columns: 1fr; gap: 40px; }
+            .intro-img, .atelier-img { height: 380px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .svc-card, .svc-card:nth-child(3) { height: 340px; }
+            .services-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .services-header p { text-align: left; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+            .footer-brand { grid-column: 1 / -1; }
+            .showcase-item { width: 300px; height: 400px; }
+        }
+        @media (max-width: 480px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .cta-btns { flex-direction: column; align-items: stretch; }
+            .btn-p, .btn-s { justify-content: center; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <div class="loader-wordmark">
+            <span>Collectif</span>
+            <span><span class="sq"></span>Design</span>
+        </div>
+        <div class="loader-progress"></div>
+    </div>
+
+    <!-- CURSOR -->
+    <div class="cursor-dot" id="cDot"></div>
+    <div class="cursor-ring" id="cRing"></div>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <a href="#" class="nav-logo">
+            <span class="nav-logo-main">Collectif</span>
+            <span class="nav-logo-sub"><span class="nav-sq"></span>Design</span>
+        </a>
+        <div class="nav-links">
+            <a href="#savoir-faire">Savoir-faire</a>
+            <a href="#realisations">Réalisations</a>
+            <a href="#atelier">Atelier</a>
+            <a href="#projets">Projets</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact" class="nav-cta">Contact</a>
+        </div>
+        <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-media" id="heroMedia">
+            <img src="images/hero-kitchen.png" alt="Cuisine sur mesure haut de gamme — Collectif Design">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow" id="heroEye">Menuiserie & Cuisines Sur Mesure — Liège, Belgique</div>
+            <h1 class="hero-title">
+                <span class="hero-title-bold" id="heroBold">Collectif</span>
+                <span class="hero-title-thin" id="heroThin"><span class="hero-sq"></span>Design</span>
+            </h1>
+            <p class="hero-tagline" id="heroTag">L'art du sur mesure — depuis notre atelier jusqu'à votre intérieur</p>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="hero-scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <div class="marquee-track">
+            <div class="marquee-item">Cuisines Sur Mesure <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Mobilier Haut de Gamme <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Aménagements Intérieurs <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Dressings <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Projets Résidentiels <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Restaurant & Bar <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Électroménager <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Précision Architecturale <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Cuisines Sur Mesure <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Mobilier Haut de Gamme <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Aménagements Intérieurs <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Dressings <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Projets Résidentiels <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Restaurant & Bar <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Électroménager <span class="marquee-dot"></span></div>
+            <div class="marquee-item">Précision Architecturale <span class="marquee-dot"></span></div>
+        </div>
+    </div>
+
+    <!-- INTRO -->
+    <section class="intro section-pad">
+        <div class="container">
+            <div class="section-tag reveal">Notre Philosophie</div>
+            <h2 class="section-title reveal reveal-d1">Chaque espace est <span class="thin">une composition</span>.<br>Nous la créons avec <span class="accent">précision</span>.</h2>
+
+            <div class="intro-grid">
+                <div class="intro-text">
+                    <p class="reveal reveal-d2"><strong>Collectif Design est né d'une vision :</strong> le mobilier sur mesure est un acte architectural. Basé à Crisnée, dans la région de Liège, notre atelier réunit des artisans passionnés par la matière et la précision.</p>
+                    <p class="reveal reveal-d3">Nous concevons et réalisons des cuisines sur mesure, des dressings, des aménagements intérieurs intégrés et du mobilier haut de gamme — résidentiel et commercial.</p>
+                    <p class="reveal reveal-d4">Notre approche : l'écoute, le dessin, la rigueur technique et le choix de matériaux nobles. Chaque projet est une composition unique, pensée pour durer.</p>
+
+                    <div class="intro-stats">
+                        <div class="reveal reveal-d3">
+                            <div class="stat-num">200<span>+</span></div>
+                            <div class="stat-label">Projets Réalisés</div>
+                        </div>
+                        <div class="reveal reveal-d4">
+                            <div class="stat-num">100<span>%</span></div>
+                            <div class="stat-label">Sur Mesure</div>
+                        </div>
+                        <div class="reveal reveal-d5">
+                            <div class="stat-num">Liège</div>
+                            <div class="stat-label">Belgique</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro-img reveal reveal-d2">
+                    <img src="images/living-space.png" alt="Aménagement intérieur contemporain">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section-pad" id="savoir-faire">
+        <div class="container">
+            <div class="services-header">
+                <div>
+                    <div class="section-tag reveal">Savoir-Faire</div>
+                    <h2 class="section-title reveal reveal-d1">Des espaces conçus<br>avec <span class="accent">exigence</span></h2>
+                </div>
+                <div class="reveal reveal-d2">
+                    <p>De la conception à la pose, chaque étape est maîtrisée en interne. Notre exigence est notre signature.</p>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="svc-card reveal">
+                    <img src="images/hero-kitchen.png" alt="Cuisines sur mesure">
+                    <div class="svc-overlay"></div>
+                    <div class="svc-content">
+                        <div class="svc-num">01</div>
+                        <h3 class="svc-title">Cuisines Sur Mesure</h3>
+                        <p class="svc-desc">Conception intégrale, matériaux nobles, électroménager premium. Des cuisines qui deviennent le cœur de votre intérieur.</p>
+                        <div class="svc-arrow">Découvrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                    </div>
+                </div>
+                <div class="svc-card reveal reveal-d1">
+                    <img src="images/dressing.png" alt="Dressings et rangements">
+                    <div class="svc-overlay"></div>
+                    <div class="svc-content">
+                        <div class="svc-num">02</div>
+                        <h3 class="svc-title">Dressings & Rangements</h3>
+                        <p class="svc-desc">Solutions intégrées, dressings walk-in, bibliothèques et meubles TV. Chaque centimètre optimisé.</p>
+                        <div class="svc-arrow">Découvrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                    </div>
+                </div>
+                <div class="svc-card reveal reveal-d2">
+                    <img src="images/bathroom.png" alt="Aménagements intérieurs">
+                    <div class="svc-overlay"></div>
+                    <div class="svc-content">
+                        <div class="svc-num">03</div>
+                        <h3 class="svc-title">Aménagements Intérieurs</h3>
+                        <p class="svc-desc">Salles de bain, espaces de vie, bureaux. Une vision architecturale globale pour chaque pièce.</p>
+                        <div class="svc-arrow">Découvrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section class="showcase" id="realisations">
+        <div class="section-tag reveal" style="padding-left:48px;">Réalisations</div>
+        <h2 class="section-title reveal reveal-d1" style="padding-left:48px;">Quelques <span class="thin">compositions</span> <span class="accent">récentes</span></h2>
+        <div class="showcase-track">
+            <div class="showcase-item"><img src="images/hero-kitchen.png" alt="Cuisine"><div class="showcase-item-label">Cuisine — Résidentiel</div></div>
+            <div class="showcase-item"><img src="images/living-space.png" alt="Living"><div class="showcase-item-label">Living — Résidentiel</div></div>
+            <div class="showcase-item"><img src="images/dressing.png" alt="Dressing"><div class="showcase-item-label">Dressing — Résidentiel</div></div>
+            <div class="showcase-item"><img src="images/bathroom.png" alt="Salle de bain"><div class="showcase-item-label">Salle de Bain — Résidentiel</div></div>
+            <div class="showcase-item"><img src="images/hero-kitchen.png" alt="Cuisine"><div class="showcase-item-label">Cuisine — Résidentiel</div></div>
+            <div class="showcase-item"><img src="images/living-space.png" alt="Living"><div class="showcase-item-label">Living — Résidentiel</div></div>
+            <div class="showcase-item"><img src="images/dressing.png" alt="Dressing"><div class="showcase-item-label">Dressing — Résidentiel</div></div>
+            <div class="showcase-item"><img src="images/bathroom.png" alt="Salle de bain"><div class="showcase-item-label">Salle de Bain — Résidentiel</div></div>
+        </div>
+    </section>
+
+    <!-- ATELIER -->
+    <section class="atelier section-pad" id="atelier">
+        <div class="container">
+            <div class="section-tag reveal">Notre Atelier</div>
+            <h2 class="section-title reveal reveal-d1">Du dessin <span class="thin">à la</span> <span class="accent">matière</span></h2>
+
+            <div class="atelier-grid">
+                <div class="atelier-img reveal"><img src="images/atelier.png" alt="Atelier Collectif Design"></div>
+                <div class="atelier-steps">
+                    <div class="atelier-step reveal">
+                        <div class="step-num">01</div>
+                        <div>
+                            <h3 class="step-title">Écoute & Conception</h3>
+                            <p class="step-text">Rencontre sur site, prise de mesures, étude de vos besoins. Plans 3D et choix des matériaux ensemble.</p>
+                        </div>
+                    </div>
+                    <div class="atelier-step reveal reveal-d1">
+                        <div class="step-num">02</div>
+                        <div>
+                            <h3 class="step-title">Fabrication</h3>
+                            <p class="step-text">Chaque pièce est fabriquée dans notre atelier à Crisnée. Découpe de précision, assemblages et finitions irréprochables.</p>
+                        </div>
+                    </div>
+                    <div class="atelier-step reveal reveal-d2">
+                        <div class="step-num">03</div>
+                        <div>
+                            <h3 class="step-title">Pose & Intégration</h3>
+                            <p class="step-text">Installation par nos propres équipes. Ajustements millimétriques, raccordements techniques, finitions parfaites.</p>
+                        </div>
+                    </div>
+                    <div class="atelier-step reveal reveal-d3">
+                        <div class="step-num">04</div>
+                        <div>
+                            <h3 class="step-title">Suivi & Garantie</h3>
+                            <p class="step-text">Un interlocuteur unique du premier rendez-vous à la livraison. Garantie et SAV inclus.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner">
+        <img src="images/materials.png" alt="Matériaux nobles" id="parallaxImg">
+        <div class="banner-overlay">
+            <div class="banner-text reveal">
+                <p class="banner-quote">&laquo; Le détail n'est pas un détail — il fait le design. &raquo;</p>
+                <p class="banner-author">Charles Eames</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTORS -->
+    <section class="sectors section-pad" id="projets">
+        <div class="container">
+            <div class="section-tag reveal">Types de Projets</div>
+            <h2 class="section-title reveal reveal-d1">Résidentiel & <span class="accent">professionnel</span></h2>
+            <div class="sectors-grid">
+                <div class="sector-card reveal">
+                    <div class="sector-card-img"><img src="images/living-space.png" alt="Résidentiel"></div>
+                    <div class="sector-card-body">
+                        <div class="sector-card-tag">Résidentiel</div>
+                        <h3 class="sector-card-title">Maisons & Appartements</h3>
+                        <div class="sector-card-line"></div>
+                    </div>
+                </div>
+                <div class="sector-card reveal reveal-d1">
+                    <div class="sector-card-img"><img src="images/bathroom.png" alt="Commercial"></div>
+                    <div class="sector-card-body">
+                        <div class="sector-card-tag">Commercial</div>
+                        <h3 class="sector-card-title">Restaurants, Bars & Espaces Pro</h3>
+                        <div class="sector-card-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="blog section-pad" id="blog" itemscope itemtype="https://schema.org/Blog">
+        <div class="container">
+            <div class="blog-header">
+                <div>
+                    <div class="section-tag reveal">Journal</div>
+                    <h2 class="section-title reveal reveal-d1">Conseils, <span class="thin">tendances</span><br>& <span class="accent">savoir-faire</span></h2>
+                </div>
+                <div class="reveal reveal-d2">
+                    <p>Nos experts partagent leur expérience pour vous aider à concevoir des intérieurs qui vous ressemblent.</p>
+                </div>
+            </div>
+
+            <div class="blog-grid">
+                <!-- Article 1 -->
+                <article class="blog-card reveal" itemscope itemtype="https://schema.org/BlogPosting">
+                    <div class="blog-card-img">
+                        <img src="images/hero-kitchen.png" alt="Erreurs à éviter lors de la conception d'une cuisine sur mesure" itemprop="image">
+                        <div class="blog-card-badge">Guide</div>
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-meta">
+                            <time datetime="2026-03-18" itemprop="datePublished">18 Mars 2026</time>
+                            <span>&bull;</span>
+                            <span>8 min de lecture</span>
+                        </div>
+                        <h3 class="blog-card-title" itemprop="headline">Les 7 erreurs à éviter lors de la conception d'une cuisine sur mesure</h3>
+                        <p class="blog-card-excerpt" itemprop="description">Triangle d'activité mal pensé, rangements sous-dimensionnés, éclairage négligé... Découvrez les pièges les plus fréquents et comment les éviter pour une cuisine aussi fonctionnelle qu'esthétique.</p>
+                        <a href="#" class="blog-card-link" aria-label="Lire l'article sur les erreurs cuisine">
+                            Lire l'article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                    <meta itemprop="author" content="Collectif Design">
+                </article>
+
+                <!-- Article 2 -->
+                <article class="blog-card reveal reveal-d1" itemscope itemtype="https://schema.org/BlogPosting">
+                    <div class="blog-card-img">
+                        <img src="images/materials.png" alt="Comparatif plans de travail cuisine : quartz, granit, marbre, bois" itemprop="image">
+                        <div class="blog-card-badge">Matériaux</div>
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-meta">
+                            <time datetime="2026-02-24" itemprop="datePublished">24 Fév 2026</time>
+                            <span>&bull;</span>
+                            <span>6 min de lecture</span>
+                        </div>
+                        <h3 class="blog-card-title" itemprop="headline">Quels plans de travail pour quel usage ? Le guide complet</h3>
+                        <p class="blog-card-excerpt" itemprop="description">Quartz, granit, Dekton, marbre ou bois massif — chaque matériau a ses forces. Comparatif détaillé pour choisir le plan de travail adapté à votre mode de vie et à votre budget.</p>
+                        <a href="#" class="blog-card-link" aria-label="Lire le guide plans de travail">
+                            Lire l'article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                    <meta itemprop="author" content="Collectif Design">
+                </article>
+
+                <!-- Article 3 -->
+                <article class="blog-card reveal reveal-d2" itemscope itemtype="https://schema.org/BlogPosting">
+                    <div class="blog-card-img">
+                        <img src="images/living-space.png" alt="Mobilier sur mesure vs mobilier standard : comparatif prix et qualité" itemprop="image">
+                        <div class="blog-card-badge">Décryptage</div>
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-meta">
+                            <time datetime="2026-02-05" itemprop="datePublished">05 Fév 2026</time>
+                            <span>&bull;</span>
+                            <span>7 min de lecture</span>
+                        </div>
+                        <h3 class="blog-card-title" itemprop="headline">Le mobilier sur mesure, est-ce vraiment plus cher ?</h3>
+                        <p class="blog-card-excerpt" itemprop="description">On compare les vrais coûts : mobilier de série vs sur mesure. Durabilité, optimisation de l'espace, valeur ajoutée à votre bien — le calcul est souvent plus nuancé qu'on ne le pense.</p>
+                        <a href="#" class="blog-card-link" aria-label="Lire l'article sur le prix du sur mesure">
+                            Lire l'article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                    <meta itemprop="author" content="Collectif Design">
+                </article>
+            </div>
+
+            <!-- Row 2 : 2 wide cards -->
+            <div class="blog-row-2">
+                <!-- Article 4 -->
+                <article class="blog-card-wide reveal" itemscope itemtype="https://schema.org/BlogPosting">
+                    <div class="blog-card-img">
+                        <img src="images/dressing.png" alt="Optimiser l'espace intérieur avec du rangement sur mesure" itemprop="image">
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-meta">
+                            <time datetime="2026-01-14" itemprop="datePublished">14 Jan 2026</time>
+                            <span>&bull;</span>
+                            <span>5 min de lecture</span>
+                        </div>
+                        <h3 class="blog-card-title" itemprop="headline">Petits espaces, grandes solutions : optimiser chaque mètre carré</h3>
+                        <p class="blog-card-excerpt" itemprop="description">Meubles multifonctions, rangements intégrés sous escalier, dressings en angle, niches murales... Nos techniques d'agencement pour transformer un intérieur compact en espace fluide et fonctionnel.</p>
+                        <a href="#" class="blog-card-link" aria-label="Lire l'article optimisation espace">
+                            Lire l'article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                    <meta itemprop="author" content="Collectif Design">
+                </article>
+
+                <!-- Article 5 -->
+                <article class="blog-card-wide reveal reveal-d1" itemscope itemtype="https://schema.org/BlogPosting">
+                    <div class="blog-card-img">
+                        <img src="images/bathroom.png" alt="Tendances aménagement intérieur et cuisines 2026" itemprop="image">
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-meta">
+                            <time datetime="2026-01-03" itemprop="datePublished">03 Jan 2026</time>
+                            <span>&bull;</span>
+                            <span>9 min de lecture</span>
+                        </div>
+                        <h3 class="blog-card-title" itemprop="headline">Tendances 2026 : matériaux, couleurs et agencements qui marquent</h3>
+                        <p class="blog-card-excerpt" itemprop="description">Bois nervuré, teintes terracotta, cuisines ouvertes avec îlot sculptural, verre cannelé, laiton brossé... Décryptage des tendances qui redéfinissent l'intérieur contemporain cette année.</p>
+                        <a href="#" class="blog-card-link" aria-label="Lire l'article tendances 2026">
+                            Lire l'article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                    <meta itemprop="author" content="Collectif Design">
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / CONTACT -->
+    <section class="cta section-pad" id="contact">
+        <div class="container">
+            <div class="cta-grid">
+                <!-- Left: intro -->
+                <div class="cta-intro">
+                    <div class="section-tag reveal">Contact</div>
+                    <h2 class="cta-title reveal reveal-d1">Parlons de <span class="thin">votre</span> <span class="accent">projet</span></h2>
+                    <p class="cta-sub reveal reveal-d2">Vous avez une idée, un plan, ou juste une envie ? Remplissez le formulaire et on revient vers vous rapidement. Chaque réalisation commence par un échange.</p>
+
+                    <!-- Person card -->
+                    <div class="cta-person reveal reveal-d3">
+                        <div class="cta-avatar">
+                            <img src="images/laurent.png" alt="Laurent Cappussi">
+                        </div>
+                        <div class="cta-person-info">
+                            <h4>Laurent Cappussi</h4>
+                            <span>Fondateur & Gestionnaire</span>
+                            <p>&laquo; On prend le temps de vous écouter et de construire ensemble quelque chose qui vous ressemble. &raquo;</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick links -->
+                    <div class="cta-quick reveal reveal-d4">
+                        <a href="tel:+32XXXXXXXX">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                            +32 (0)XX XXX XX XX
+                        </a>
+                        <a href="mailto:info@collectifdesign.be">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            info@collectifdesign.be
+                        </a>
+                        <a href="https://maps.google.com/?q=Rue+François+Gilon+10+4367+Crisnée" target="_blank">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Rue François Gilon 10, 4367 Crisnée
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: form -->
+                <form class="cta-form reveal reveal-d2" onsubmit="event.preventDefault(); alert('Merci ! Nous reviendrons vers vous rapidement.');">
+                    <div class="cta-form-row">
+                        <div>
+                            <label for="fname">Prénom</label>
+                            <input type="text" id="fname" name="fname" placeholder="Votre prénom" required>
+                        </div>
+                        <div>
+                            <label for="lname">Nom</label>
+                            <input type="text" id="lname" name="lname" placeholder="Votre nom" required>
+                        </div>
+                    </div>
+                    <div class="cta-form-row">
+                        <div>
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="votre@email.be" required>
+                        </div>
+                        <div>
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+32 ...">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="project">Type de projet</label>
+                        <select id="project" name="project">
+                            <option value="" disabled selected>Sélectionnez...</option>
+                            <option value="cuisine">Cuisine sur mesure</option>
+                            <option value="dressing">Dressing & Rangements</option>
+                            <option value="amenagement">Aménagement intérieur</option>
+                            <option value="mobilier">Mobilier sur mesure</option>
+                            <option value="commercial">Projet commercial / Horeca</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="message">Votre message</label>
+                        <textarea id="message" name="message" placeholder="Décrivez-nous votre projet, vos envies, votre budget approximatif..."></textarea>
+                    </div>
+                    <button type="submit" class="cta-form-submit">
+                        Envoyer ma demande
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo">
+                    <span class="nav-logo-main">Collectif</span>
+                    <span class="nav-logo-sub"><span class="nav-sq"></span>Design</span>
+                </div>
+                <p>Menuiserie haut de gamme, cuisines sur mesure et aménagements intérieurs. Conception, fabrication et pose — depuis notre atelier de Crisnée.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <a href="#savoir-faire">Savoir-faire</a>
+                <a href="#realisations">Réalisations</a>
+                <a href="#atelier">Atelier</a>
+                <a href="#projets">Projets</a>
+                <a href="#blog">Blog</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="#">Cuisines sur mesure</a>
+                <a href="#">Dressings</a>
+                <a href="#">Mobilier intégré</a>
+                <a href="#">Restaurant & Bar</a>
+                <a href="#">Électroménager</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>Rue François Gilon 10</p>
+                <p>4367 Crisnée</p>
+                <p>Belgique</p>
+                <p style="margin-top:10px;"><a href="mailto:info@collectifdesign.be">info@collectifdesign.be</a></p>
+                <p><a href="https://www.collectifdesign.be" target="_blank">collectifdesign.be</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Collectif Design SPRL — BE 0538.930.416</p>
+            <div class="footer-social">
+                <a href="https://www.facebook.com/collectifdesign.be/" target="_blank">Facebook</a>
+                <a href="https://www.instagram.com/collectifdesign/" target="_blank">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ── LOADER ──
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                animateHero();
+            }, 2400);
+        });
+
+        function animateHero() {
+            const m = document.getElementById('heroMedia');
+            const els = [
+                { el: document.getElementById('heroEye'), delay: 150 },
+                { el: document.getElementById('heroBold'), delay: 350 },
+                { el: document.getElementById('heroThin'), delay: 550 },
+                { el: document.getElementById('heroTag'), delay: 800 },
+            ];
+            setTimeout(() => m.classList.add('loaded'), 80);
+            els.forEach(({ el, delay }) => {
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo)';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, delay);
+            });
+        }
+
+        // ── CURSOR ──
+        const cDot = document.getElementById('cDot');
+        const cRing = document.getElementById('cRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            cDot.style.left = mx - 3 + 'px'; cDot.style.top = my - 3 + 'px';
+        });
+        (function loop() {
+            rx += (mx - rx) * 0.1; ry += (my - ry) * 0.1;
+            cRing.style.left = rx - 18 + 'px'; cRing.style.top = ry - 18 + 'px';
+            requestAnimationFrame(loop);
+        })();
+        if ('ontouchstart' in window) { cDot.style.display = 'none'; cRing.style.display = 'none'; }
+
+        // ── NAV ──
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.pageYOffset > 60);
+        });
+
+        // ── REVEAL ──
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        // ── PARALLAX ──
+        const pImg = document.getElementById('parallaxImg');
+        if (pImg) {
+            window.addEventListener('scroll', () => {
+                const r = pImg.closest('section').getBoundingClientRect();
+                const p = (r.top + r.height) / (window.innerHeight + r.height);
+                pImg.style.transform = `translateY(${(p - 0.5) * -70}px)`;
+            });
+        }
+
+        // ── SMOOTH SCROLL ──
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ── HOVER CURSOR ──
+        document.querySelectorAll('a, button, .svc-card, .sector-card, .showcase-item').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cDot.style.transform = 'scale(2.5)';
+                cRing.style.transform = 'scale(1.4)';
+                cRing.style.borderColor = 'rgba(184,122,75,0.55)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cDot.style.transform = 'scale(1)';
+                cRing.style.transform = 'scale(1)';
+                cRing.style.borderColor = 'rgba(184,122,75,0.35)';
+            });
+        });
+
+        // ── COUNTER ──
+        const cObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const el = e.target, txt = el.textContent, m = txt.match(/(\d+)/);
+                    if (m) {
+                        const tgt = +m[1], sfx = txt.replace(m[1], '');
+                        let cur = 0; const inc = tgt / 35;
+                        const t = setInterval(() => {
+                            cur += inc;
+                            if (cur >= tgt) { cur = tgt; clearInterval(t); }
+                            el.innerHTML = Math.floor(cur) + sfx.replace('+','<span>+</span>').replace('%','<span>%</span>');
+                        }, 28);
+                    }
+                    cObs.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.stat-num').forEach(el => cObs.observe(el));
+    </script>
+</body>
+</html>
