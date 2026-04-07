@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 7 erreurs à éviter lors de la conception d'une cuisine sur mesure | Collectif Design</title>
+    <meta name="description" content="Triangle d'activité mal pensé, rangements sous-dimensionnés, éclairage négligé... Découvrez les 7 erreurs les plus fréquentes en conception de cuisine sur mesure et comment les éviter.">
+    <meta name="keywords" content="cuisine sur mesure, erreurs cuisine, conception cuisine, triangle activité cuisine, rangement cuisine, éclairage cuisine, Liège, Belgique">
+    <link rel="canonical" href="https://collectifdesign.be/blog/erreurs-cuisine-sur-mesure">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Les 7 erreurs à éviter lors de la conception d'une cuisine sur mesure">
+    <meta property="og:description" content="Triangle d'activité, rangements, éclairage... Les pièges les plus fréquents et comment les éviter.">
+    <meta property="og:image" content="https://collectifdesign.be/images/hero-kitchen.png">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="fr_BE">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@200;300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@100;200;300;400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --anthracite: #1F2328;
+            --anthracite-deep: #111317;
+            --off-white: #F5F2EB;
+            --off-white-cool: #EEECEA;
+            --greige: #8A7F73;
+            --greige-light: #B5ADA3;
+            --petrol: #234A57;
+            --copper: #B87A4B;
+            --font-heading: 'Syne', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-accent: 'Space Grotesk', sans-serif;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--anthracite);
+            color: var(--off-white);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+
+        /* ── NAV ── */
+        .nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+            padding: 20px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(17,19,23,0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(138,127,115,0.08);
+        }
+        .nav-logo {
+            display: flex; flex-direction: column; line-height: 1;
+        }
+        .nav-logo-bold {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900; font-size: 1.15rem;
+            letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .nav-logo-thin {
+            display: flex; align-items: center;
+            font-family: 'Barlow', sans-serif;
+            font-weight: 200; font-size: 0.95rem;
+            letter-spacing: 0.22em; text-transform: uppercase;
+        }
+        .nav-logo-sq {
+            display: inline-block;
+            width: 8px; height: 8px;
+            background: var(--copper);
+            margin-right: 4px; flex-shrink: 0;
+        }
+        .nav-back {
+            font-family: var(--font-accent);
+            font-size: 0.7rem; letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--greige-light);
+            display: flex; align-items: center; gap: 8px;
+            transition: color 0.3s;
+        }
+        .nav-back:hover { color: var(--copper); }
+        .nav-back svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease-out-expo); }
+        .nav-back:hover svg { transform: translateX(-4px); }
+
+        /* ── ARTICLE HERO ── */
+        .article-hero {
+            position: relative; height: 65vh; min-height: 450px;
+            overflow: hidden; margin-top: 60px;
+        }
+        .article-hero img {
+            width: 100%; height: 100%; object-fit: cover;
+            transform: scale(1.05);
+            animation: heroZoom 8s var(--ease-out-expo) forwards;
+        }
+        @keyframes heroZoom { to { transform: scale(1); } }
+        .article-hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg,
+                rgba(17,19,23,0.15) 0%,
+                rgba(17,19,23,0.6) 60%,
+                rgba(17,19,23,0.95) 100%);
+        }
+        .article-hero-content {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 0 max(48px, calc((100vw - 800px) / 2)) 48px;
+        }
+        .article-badge {
+            display: inline-block;
+            font-family: var(--font-accent);
+            font-size: 0.55rem; letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--copper);
+            border: 1px solid rgba(184,122,75,0.4);
+            padding: 6px 16px; border-radius: 2px;
+            margin-bottom: 20px;
+        }
+        .article-hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800; line-height: 1.15;
+            margin-bottom: 16px;
+        }
+        .article-meta {
+            font-family: var(--font-accent);
+            font-size: 0.65rem; letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--greige-light);
+            display: flex; align-items: center; gap: 12px;
+        }
+        .article-meta span { color: var(--greige); }
+
+        /* ── ARTICLE BODY ── */
+        .article-body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 64px 32px 80px;
+        }
+        .article-body p {
+            font-size: 1rem; line-height: 1.95;
+            color: var(--off-white-cool);
+            font-weight: 300;
+            margin-bottom: 28px;
+        }
+        .article-body h2 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem; font-weight: 700;
+            margin: 56px 0 20px;
+            color: var(--off-white);
+        }
+        .article-body h2 .error-num {
+            color: var(--copper);
+            font-weight: 800;
+        }
+        .article-body h3 {
+            font-family: var(--font-heading);
+            font-size: 1.15rem; font-weight: 600;
+            margin: 36px 0 14px;
+            color: var(--off-white);
+        }
+        .article-body strong {
+            color: var(--off-white);
+            font-weight: 500;
+        }
+        .article-body em {
+            color: var(--copper);
+            font-style: normal;
+            font-weight: 400;
+        }
+        .article-body ul, .article-body ol {
+            margin: 0 0 28px 20px;
+            color: var(--off-white-cool);
+            font-weight: 300;
+            line-height: 1.95;
+        }
+        .article-body li { margin-bottom: 8px; font-size: 1rem; }
+        .article-body li::marker { color: var(--copper); }
+
+        .article-body blockquote {
+            border-left: 3px solid var(--copper);
+            padding: 20px 28px;
+            margin: 40px 0;
+            background: rgba(184,122,75,0.05);
+            border-radius: 0 4px 4px 0;
+        }
+        .article-body blockquote p {
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--off-white);
+            margin-bottom: 0;
+            font-style: italic;
+        }
+
+        .article-img {
+            margin: 48px -32px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .article-img img {
+            width: 100%; height: auto;
+            border-radius: 4px;
+        }
+        .article-img figcaption {
+            font-family: var(--font-accent);
+            font-size: 0.65rem; letter-spacing: 0.1em;
+            color: var(--greige);
+            text-align: center;
+            padding: 14px 0 0;
+        }
+
+        .article-tip {
+            background: rgba(35,74,87,0.15);
+            border: 1px solid rgba(35,74,87,0.3);
+            border-radius: 4px;
+            padding: 24px 28px;
+            margin: 32px 0;
+        }
+        .article-tip-label {
+            font-family: var(--font-accent);
+            font-size: 0.6rem; letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--petrol);
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .article-tip-label::before {
+            content: ''; display: block;
+            width: 6px; height: 6px;
+            background: var(--petrol);
+            border-radius: 50%;
+        }
+        .article-tip p { margin-bottom: 0; font-size: 0.9rem; }
+
+        /* ── SEPARATOR ── */
+        .article-separator {
+            width: 60px; height: 2px;
+            background: linear-gradient(90deg, var(--copper), transparent);
+            margin: 64px auto;
+        }
+
+        /* ── RELATED ARTICLES ── */
+        .related {
+            background: var(--anthracite-deep);
+            padding: 80px 48px;
+        }
+        .related-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem; font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .related-title span { color: var(--copper); font-weight: 400; }
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1100px; margin: 0 auto;
+        }
+        .related-card {
+            background: var(--anthracite);
+            border: 1px solid rgba(138,127,115,0.08);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: border-color 0.4s, transform 0.4s var(--ease-out-expo);
+        }
+        .related-card:hover {
+            border-color: rgba(184,122,75,0.25);
+            transform: translateY(-4px);
+        }
+        .related-card-img { height: 180px; overflow: hidden; }
+        .related-card-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s var(--ease-out-expo);
+        }
+        .related-card:hover .related-card-img img { transform: scale(1.05); }
+        .related-card-body { padding: 24px; }
+        .related-card-body h4 {
+            font-family: var(--font-heading);
+            font-size: 0.9rem; font-weight: 600;
+            line-height: 1.4; margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+        .related-card:hover .related-card-body h4 { color: var(--copper); }
+        .related-card-body .read-link {
+            font-family: var(--font-accent);
+            font-size: 0.55rem; letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--copper);
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .related-card-body .read-link svg {
+            width: 12px; height: 12px;
+            transition: transform 0.3s var(--ease-out-expo);
+        }
+        .related-card:hover .read-link svg { transform: translateX(4px); }
+
+        /* ── CTA BANNER ── */
+        .cta-banner {
+            text-align: center;
+            padding: 80px 48px;
+            background: var(--anthracite);
+        }
+        .cta-banner h3 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 700; margin-bottom: 12px;
+        }
+        .cta-banner h3 span { color: var(--copper); }
+        .cta-banner p {
+            font-size: 0.85rem; color: var(--greige-light);
+            font-weight: 300; margin-bottom: 32px;
+        }
+        .cta-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-family: var(--font-accent);
+            font-size: 0.65rem; letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--off-white);
+            border: 1px solid var(--copper);
+            padding: 16px 40px;
+            border-radius: 2px;
+            transition: all 0.4s var(--ease-out-expo);
+        }
+        .cta-btn:hover {
+            background: var(--copper);
+            color: var(--anthracite-deep);
+        }
+
+        /* ── FOOTER ── */
+        .blog-footer {
+            background: var(--anthracite-deep);
+            border-top: 1px solid rgba(138,127,115,0.08);
+            padding: 40px 48px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .blog-footer-logo { display: flex; flex-direction: column; line-height: 1; }
+        .blog-footer-logo .bold {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900; font-size: 0.9rem;
+            letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .blog-footer-logo .thin {
+            display: flex; align-items: center;
+            font-family: 'Barlow', sans-serif;
+            font-weight: 200; font-size: 0.75rem;
+            letter-spacing: 0.22em; text-transform: uppercase;
+        }
+        .blog-footer-logo .sq {
+            display: inline-block; width: 6px; height: 6px;
+            background: var(--copper); margin-right: 3px;
+        }
+        .blog-footer p {
+            font-size: 0.65rem; color: var(--greige);
+            font-weight: 300; letter-spacing: 0.05em;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .nav { padding: 16px 20px; }
+            .article-hero { height: 50vh; min-height: 350px; }
+            .article-hero-content { padding: 0 20px 32px; }
+            .article-hero-title { font-size: 1.5rem; }
+            .article-body { padding: 40px 20px 60px; }
+            .article-body h2 { font-size: 1.25rem; margin-top: 40px; }
+            .article-img { margin: 32px -10px; }
+            .related { padding: 48px 20px; }
+            .related-grid { grid-template-columns: 1fr; gap: 20px; }
+            .cta-banner { padding: 48px 20px; }
+            .blog-footer { padding: 32px 20px; flex-direction: column; gap: 16px; text-align: center; }
+        }
+
+        /* ── REVEAL ANIMATIONS ── */
+        .reveal-article {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        }
+        .reveal-article.visible {
+            opacity: 1; transform: translateY(0);
+        }
+    </style>
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Les 7 erreurs à éviter lors de la conception d'une cuisine sur mesure",
+        "description": "Triangle d'activité mal pensé, rangements sous-dimensionnés, éclairage négligé... Découvrez les 7 erreurs les plus fréquentes et comment les éviter.",
+        "image": "https://collectifdesign.be/images/hero-kitchen.png",
+        "datePublished": "2026-03-18",
+        "dateModified": "2026-03-18",
+        "author": {
+            "@type": "Organization",
+            "name": "Collectif Design",
+            "url": "https://collectifdesign.be"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Collectif Design"
+        },
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://collectifdesign.be/blog/erreurs-cuisine-sur-mesure"
+        },
+        "wordCount": 1800,
+        "articleSection": "Guide"
+    }
+    </script>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <a href="/" class="nav-logo">
+            <span class="nav-logo-bold">Collectif</span>
+            <span class="nav-logo-thin"><span class="nav-logo-sq"></span>Design</span>
+        </a>
+        <a href="/#blog" class="nav-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Retour au blog
+        </a>
+    </nav>
+
+    <!-- HERO -->
+    <header class="article-hero">
+        <img src="../images/hero-kitchen.png" alt="Cuisine sur mesure haut de gamme avec îlot en marbre Calacatta">
+        <div class="article-hero-overlay"></div>
+        <div class="article-hero-content">
+            <div class="article-badge">Guide</div>
+            <h1 class="article-hero-title">Les 7 erreurs à éviter lors de la conception d'une cuisine sur mesure</h1>
+            <div class="article-meta">
+                <time datetime="2026-03-18">18 Mars 2026</time>
+                <span>&bull;</span>
+                <span>8 min de lecture</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ARTICLE -->
+    <article class="article-body" itemscope itemtype="https://schema.org/BlogPosting">
+
+        <p class="reveal-article">Concevoir une cuisine sur mesure est un investissement majeur — financier, mais aussi émotionnel. C'est l'une des pièces les plus utilisées de votre habitation, celle où la fonctionnalité doit cohabiter parfaitement avec l'esthétique. Après plus de dix ans à concevoir des cuisines haut de gamme dans la région liégeoise, notre équipe a identifié des erreurs récurrentes qui transforment ce qui devrait être un plaisir quotidien en source de frustration.</p>
+
+        <p class="reveal-article">Voici les sept pièges les plus fréquents — et surtout, comment les éviter.</p>
+
+        <h2 class="reveal-article"><span class="error-num">01 —</span> Négliger le triangle d'activité</h2>
+
+        <p class="reveal-article">Le triangle d'activité, c'est le circuit entre vos trois zones de travail principales : le <strong>réfrigérateur</strong> (stockage), l'<strong>évier</strong> (lavage/préparation) et la <strong>plaque de cuisson</strong> (cuisson). Ce concept existe depuis les années 1940, et il reste fondamental.</p>
+
+        <p class="reveal-article">L'erreur classique ? Disposer ces trois pôles de manière trop éloignée — ou au contraire, trop compressée. Dans une cuisine en L ou en U, le triangle doit mesurer entre <em>3,6 et 7,9 mètres de périmètre total</em>. Au-delà, vous vous épuisez en allers-retours. En deçà, vous manquez d'espace de travail entre chaque zone.</p>
+
+        <figure class="article-img reveal-article">
+            <img src="../images/blog/cuisine-triangle-activite.png" alt="Vue d'une cuisine moderne illustrant le triangle d'activité optimal">
+            <figcaption>Un triangle d'activité bien pensé réduit les déplacements inutiles et fluidifie la préparation des repas.</figcaption>
+        </figure>
+
+        <div class="article-tip reveal-article">
+            <div class="article-tip-label">Conseil Collectif Design</div>
+            <p>Avant même de choisir les finitions, demandez à votre concepteur de vous montrer le triangle d'activité sur plan. Simulez mentalement la préparation d'un repas complet — du réfrigérateur à l'assiette — et vérifiez que le circuit est fluide.</p>
+        </div>
+
+        <h2 class="reveal-article"><span class="error-num">02 —</span> Sous-dimensionner les rangements</h2>
+
+        <p class="reveal-article">Une cuisine de catalogue peut sembler spacieuse à l'écran. Mais une fois vos appareils, votre vaisselle, vos provisions et vos ustensiles installés, la réalité est souvent bien différente. L'erreur la plus courante est de <strong>sous-estimer le volume de rangement nécessaire</strong>.</p>
+
+        <p class="reveal-article">En sur mesure, chaque centimètre compte. Là où un meuble standard laisse 15 à 20 cm inutilisés en hauteur, un caisson sur mesure exploite la totalité du volume disponible — du sol au plafond. Les tiroirs intérieurs remplacent les étagères profondes où l'on perd systématiquement ce qui est au fond.</p>
+
+        <ul class="reveal-article">
+            <li><strong>Tiroirs à l'anglaise</strong> dans les meubles bas — accessibilité maximale</li>
+            <li><strong>Colonnes extractibles</strong> pour les provisions — tout visible d'un coup d'œil</li>
+            <li><strong>Rangements d'angle</strong> avec plateaux pivotants — zéro espace perdu</li>
+            <li><strong>Tiroirs à épices intégrés</strong> près de la zone de cuisson — ergonomie parfaite</li>
+        </ul>
+
+        <h2 class="reveal-article"><span class="error-num">03 —</span> Oublier l'éclairage fonctionnel</h2>
+
+        <p class="reveal-article">L'éclairage est probablement l'élément le plus sous-estimé dans la conception d'une cuisine. La plupart des gens pensent <em>un plafonnier central</em> — et c'est une erreur majeure. Quand vous travaillez sur votre plan de travail, vous tournez le dos à ce plafonnier. Résultat : vous êtes dans votre propre ombre.</p>
+
+        <p class="reveal-article">Une cuisine bien éclairée nécessite <strong>trois niveaux d'éclairage</strong> :</p>
+
+        <ol class="reveal-article">
+            <li><strong>L'éclairage général</strong> — spots encastrés ou suspension design, pour l'ambiance globale</li>
+            <li><strong>L'éclairage de tâche</strong> — LEDs sous les meubles hauts, directement au-dessus des plans de travail</li>
+            <li><strong>L'éclairage d'ambiance</strong> — rubans LED dans les vitrines, niches éclairées, pour créer du volume et de la profondeur</li>
+        </ol>
+
+        <blockquote class="reveal-article">
+            <p>« L'éclairage ne se voit pas — il se ressent. Dans une cuisine, c'est la différence entre un espace qui inspire et un espace qui fatigue. »</p>
+        </blockquote>
+
+        <h2 class="reveal-article"><span class="error-num">04 —</span> Choisir les matériaux uniquement pour l'esthétique</h2>
+
+        <p class="reveal-article">Un plan de travail en marbre blanc de Carrare est d'une beauté incomparable. Mais le marbre est poreux, sensible aux acides et se tache facilement. Si vous cuisinez quotidiennement avec des agrumes, du vin rouge ou du vinaigre, vous risquez de vite déchanter.</p>
+
+        <p class="reveal-article">Le choix des matériaux doit être un <strong>équilibre entre esthétique, durabilité et mode de vie</strong>. Le Dekton ou le quartz offrent aujourd'hui des rendus visuels proches du marbre naturel, avec une résistance incomparablement supérieure aux taches, à la chaleur et aux rayures.</p>
+
+        <div class="article-tip reveal-article">
+            <div class="article-tip-label">Conseil Collectif Design</div>
+            <p>Demandez systématiquement des échantillons de matériaux et vivez avec pendant quelques jours. Posez-les dans votre cuisine actuelle, exposez-les à la lumière naturelle, testez leur toucher. Un matériau se choisit autant avec les doigts qu'avec les yeux.</p>
+        </div>
+
+        <h2 class="reveal-article"><span class="error-num">05 —</span> Ignorer le flux de circulation</h2>
+
+        <p class="reveal-article">Votre cuisine n'existe pas en vase clos. Elle s'inscrit dans un flux de circulation : l'entrée depuis le séjour, le passage vers la salle à manger, l'accès au jardin. <strong>Un îlot mal positionné</strong> peut transformer une cuisine ouverte en parcours d'obstacles.</p>
+
+        <p class="reveal-article">Les passages autour d'un îlot doivent faire minimum <em>90 cm</em> — idéalement <em>110 à 120 cm</em> si deux personnes doivent pouvoir se croiser confortablement. Si vous recevez régulièrement, pensez également à la fluidité entre la zone de cuisson et la table à manger.</p>
+
+        <p class="reveal-article">En conception sur mesure, nous réalisons systématiquement des plans de circulation en amont. Chaque ouverture de porte, chaque tiroir, chaque mouvement est simulé pour garantir une ergonomie parfaite au quotidien.</p>
+
+        <h2 class="reveal-article"><span class="error-num">06 —</span> Mal positionner les prises et arrivées</h2>
+
+        <p class="reveal-article">C'est probablement l'erreur la plus coûteuse à corriger après coup. Les prises électriques et les arrivées d'eau doivent être planifiées <strong>en amont de tout choix esthétique</strong>. Combien de prises sur le crédence ? Où placer la prise pour le robot de cuisine ? Et la prise encastrée dans l'îlot pour le blender ?</p>
+
+        <p class="reveal-article">Notre règle : <em>prévoyez toujours 30% de prises en plus</em> par rapport à ce que vous pensez nécessaire. Les usages évoluent, les appareils se multiplient. Une prise supplémentaire coûte quelques dizaines d'euros à l'installation — mais plusieurs centaines en rénovation.</p>
+
+        <ul class="reveal-article">
+            <li>Minimum <strong>4 prises sur la crédence</strong> par zone de travail</li>
+            <li><strong>Prises USB intégrées</strong> pour les tablettes et smartphones</li>
+            <li><strong>Prise dans l'îlot</strong> (escamotable de préférence)</li>
+            <li>Prévoir l'emplacement du <strong>lave-vaisselle et du four</strong> avant le passage des gaines</li>
+        </ul>
+
+        <h2 class="reveal-article"><span class="error-num">07 —</span> Ne pas anticiper l'évolution de vos besoins</h2>
+
+        <p class="reveal-article">Vous concevez votre cuisine pour les 15 à 20 prochaines années. Or, votre mode de vie va évoluer. Les enfants grandissent. Vos habitudes culinaires changent. Peut-être commencerez-vous à travailler depuis chez vous et la cuisine deviendra aussi un lieu de travail le matin.</p>
+
+        <p class="reveal-article">Une cuisine sur mesure bien conçue intègre cette <strong>dimension prospective</strong>. Des modules adaptables, un îlot qui peut accueillir un espace de travail temporaire, des rangements reconfiguables — autant de choix qui prolongent la durée de vie de votre investissement.</p>
+
+        <blockquote class="reveal-article">
+            <p>« Une cuisine sur mesure n'est pas un instantané de votre vie actuelle. C'est un cadre conçu pour évoluer avec vous — flexible par design, intemporel par ses matériaux. »</p>
+        </blockquote>
+
+        <div class="article-separator"></div>
+
+        <h2 class="reveal-article">En résumé</h2>
+
+        <p class="reveal-article">Concevoir une cuisine sur mesure est un processus passionnant, à condition de l'aborder avec méthode. Le triangle d'activité, les rangements, l'éclairage, les matériaux, la circulation, les prises et l'évolutivité — ces sept points sont les fondations d'une cuisine qui vous ressemble et qui fonctionne au quotidien.</p>
+
+        <p class="reveal-article">Chez <strong>Collectif Design</strong>, nous accompagnons chaque projet de A à Z, depuis la première esquisse jusqu'à la pose finale dans notre atelier de Crisnée. Parce qu'une cuisine réussie, c'est avant tout une cuisine bien pensée.</p>
+
+    </article>
+
+    <!-- CTA -->
+    <section class="cta-banner">
+        <h3>Envie d'une cuisine <span>sans compromis</span> ?</h3>
+        <p>Parlons de votre projet — chaque détail compte.</p>
+        <a href="/#contact" class="cta-btn">
+            Prendre rendez-vous
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+    </section>
+
+    <!-- RELATED -->
+    <section class="related">
+        <h2 class="related-title">Articles <span>similaires</span></h2>
+        <div class="related-grid">
+            <a href="/blog/plans-de-travail-guide-complet" class="related-card">
+                <div class="related-card-img">
+                    <img src="../images/materials.png" alt="Plans de travail">
+                </div>
+                <div class="related-card-body">
+                    <h4>Quels plans de travail pour quel usage ? Le guide complet</h4>
+                    <span class="read-link">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+            </a>
+            <a href="/blog/mobilier-sur-mesure-vs-standard" class="related-card">
+                <div class="related-card-img">
+                    <img src="../images/living-space.png" alt="Mobilier sur mesure">
+                </div>
+                <div class="related-card-body">
+                    <h4>Le mobilier sur mesure, est-ce vraiment plus cher ?</h4>
+                    <span class="read-link">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+            </a>
+            <a href="/blog/tendances-2026" class="related-card">
+                <div class="related-card-img">
+                    <img src="../images/bathroom.png" alt="Tendances 2026">
+                </div>
+                <div class="related-card-body">
+                    <h4>Tendances 2026 : matériaux, couleurs et agencements</h4>
+                    <span class="read-link">Lire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="blog-footer">
+        <a href="/" class="blog-footer-logo">
+            <span class="bold">Collectif</span>
+            <span class="thin"><span class="sq"></span>Design</span>
+        </a>
+        <p>&copy; 2026 Collectif Design — Tous droits réservés</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal-article').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

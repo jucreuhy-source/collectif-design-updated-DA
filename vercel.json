@@ -1,5 +1,10 @@
 {
   "rewrites": [
+    { "source": "/blog/erreurs-cuisine-sur-mesure", "destination": "/blog/erreurs-cuisine-sur-mesure.html" },
+    { "source": "/blog/plans-de-travail-guide-complet", "destination": "/blog/plans-de-travail-guide-complet.html" },
+    { "source": "/blog/mobilier-sur-mesure-vs-standard", "destination": "/blog/mobilier-sur-mesure-vs-standard.html" },
+    { "source": "/blog/optimiser-petits-espaces", "destination": "/blog/optimiser-petits-espaces.html" },
+    { "source": "/blog/tendances-2026", "destination": "/blog/tendances-2026.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
